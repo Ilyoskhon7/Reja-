@@ -21,16 +21,19 @@ app.set("view engine", "ejs");
 // 4: Routes.
 
 app.get("/", function (req, res) {
-  res.end("Hello World");
+  res.render("harid");
 });
 
-app.get("/hi", function (req, res) {
-  res.end("Hi Welcome PAGE");
+app.post("/create-item", function (req, res) {
+  res.json({ test: "success, Form dan ma'lumto kelyapti" });
 });
+// app.get("/hi", function (req, res) {
+//   res.end("Hi Welcome PAGE");
+// });
 
-app.get("/404", function (req, res) {
-  res.end("XATO");
-});
+// app.get("/404", function (req, res) {
+//   res.end("XATO");
+// });
 
 // 5: Server Qurish
 
@@ -39,3 +42,5 @@ let port = 3000;
 server.listen(port, function () {
   console.log("Server 3000 portda ishlayapti");
 });
+
+// git commit --amend => :wq => Enter button.  => bu degani yangi yozilgan kodni avvalgisiga qo'shish ya'ni push qilishdan avval.
