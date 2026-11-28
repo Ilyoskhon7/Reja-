@@ -1,0 +1,41 @@
+console.log("HI");
+const { log } = require("console");
+
+const express = require("express"); // expressni chaqiryapmiz
+const app = express();
+const http = require("http");
+
+// 1 - bosqichda : Expressga kirib kelayotgan ma'lumotlarga bogliq kodlar yoziladi.
+
+app.use(express.static("public")); // Bu har qanday browserdan kelayotgan requestlar uchun public folder ochiq degani
+app.use(express.json()); // Json datani object data ga o'zgartirib beradi.
+app.use(express.urlencoded({ extended: true })); // HTML dagi Form tag dan kelgan ma'lumotlarni qabul qilish uchun.
+
+// 2: Sessions
+
+// 3: BSS - backend server site rendering  -> backend orqali fronteedn yasash
+
+app.set("views", "views"); // view larni shu folder "view" deb nomlangan folderda qidiradi.
+app.set("view engine", "ejs");
+
+// 4: Routes.
+
+app.get("/", function (req, res) {
+  res.end("Hello World");
+});
+
+app.get("/hi", function (req, res) {
+  res.end("Hi Welcome PAGE");
+});
+
+app.get("/404", function (req, res) {
+  res.end("XATO");
+});
+
+// 5: Server Qurish
+
+const server = http.createServer(app);
+let port = 3000;
+server.listen(port, function () {
+  console.log("Server 3000 portda ishlayapti");
+});
