@@ -5,7 +5,8 @@ const express = require("express"); // expressni chaqiryapmiz
 const app = express();
 const fs = require("fs");
 
-const db = require("./server").db(); //MongoDB chaqirish;
+const db = require("./server").db();
+// require("./server").db(); //MongoDB chaqirish;
 
 let user;
 fs.readFile("database/user.json", "utf-8", (err, data) => {
@@ -30,23 +31,39 @@ app.set("view engine", "ejs");
 
 // 4: Routes.
 
-app.get("/", function (req, res) {
-  res.render("reja");
+app.get("/", (req, res) => {
+  //.  malumotni topib, uni array qilib console ga chiqaryapti.
+  db.collection("plans")
+    .find()
+    .toArray((err, data) => {
+      if (err) {
+        console.log("ERROR");
+        res.end("Smtn went wrong");
+      } else {
+        console.log(data);
+        res.render("reja", { items: data });
+      }
+    });
 });
 
 app.get("/author", function (req, res) {
   res.render("author", { user: user });
 });
 
-app.post("/create-item", function (req, res) {
-  res.json({ test: "success, Form dan ma'lumto kelyapti" });
-});
-app.get("/hi", function (req, res) {
-  res.end("Hi Welcome PAGE");
-});
-
-app.get("/404", function (req, res) {
-  res.end("XATO");
+app.post("/create-item", (req, res) => {
+  //Databasega ma'lumot yuborish,yozish.
+  console.log(req.body);
+  const new_reja = req.body.reja;
+  console.log(new_reja);
+  db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
+    if (err) {
+      console.log("Error");
+      res.end("smth went wrong");
+    } else {
+      console.log("success");
+      res.end("Suceff");
+    }
+  });
 });
 
 module.exports = app;

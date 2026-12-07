@@ -1,10 +1,11 @@
+const { log } = require("console");
 const http = require("http");
 
 const mongodb = require("mongodb");
 
 let db;
 const ConnectionString =
-  "mongodb+srv://ilyosbeea_db_user:Ug0MhOH2Vtt9jANz@cluster0.llaoctm.mongodb.net/";
+  "mongodb+srv://ilyosbeea_db_user:qiZZIgolFSGg2Z4X@cluster0.llaoctm.mongodb.net/REJA?retryWrites=true&w=majority";
 
 mongodb.connect(
   ConnectionString,

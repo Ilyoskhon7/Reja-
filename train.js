@@ -8,6 +8,10 @@
 //   "endi dam oling, foydasi yoq endi", // 60
 // ];
 
+const { count } = require("mongodb/lib/operations/cursor_ops");
+
+// const { count } = require("mongodb/lib/operations/cursor_ops")
+
 // // CALLBACK function
 // function maslahatBering(a, callback) {
 //   if (typeof a !== "number") callback("insert a number", null);
@@ -82,16 +86,41 @@
 
 // @MITASK
 
-function ABC(harf, soz) {
-  let q = 0;
-  console.log("MIT TASK");
-  for (let i = 0; i < soz.length; i++) {
-    if (soz[i] === harf) {
-      q++;
+// function ABC(harf, soz) {
+//   let q = 0;
+//   console.log("MIT TASK");
+//   for (let i = 0; i < soz.length; i++) {
+//     if (soz[i] === harf) {
+//       q++;
+//     }
+//   }
+
+//   return q;
+// }
+
+// console.log(ABC("a", "saaasa"));
+
+// B-TASK:
+
+// Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
+// MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
+
+// @MITASK
+
+console.log(countDigits("Saloe3d0"));
+
+function countDigits(string) {
+  let count = 0;
+
+  for (let i = 0; i < string.length; i++) {
+    if (string[i] >= "0" && string[i] <= "9") {
+      count++;
     }
   }
 
-  return q;
+  return count;
 }
 
-console.log(ABC("a", "saaasa"));
+console.log(countDigits("Saloe3d0")); // 2
+console.log(countDigits("ad2a54y79wet0sfgb9")); // 7
+console.log(countDigits("hello")); // 0
