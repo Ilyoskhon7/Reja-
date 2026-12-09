@@ -133,17 +133,23 @@ const { count } = require("mongodb/lib/operations/cursor_ops");
 // @MITASK
 
 function checkContent(soz1, soz2) {
-  if (soz1.length === soz2.length && soz1 === String && soz2 === String) {
-    for (let index = 0; index < soz1.length; index++) {
-      if (!soz2.includes(soz1[index])) {
-        return false;
-      } else {
-        return true;
-      }
-    }
-  } else {
+  if (typeof soz1 !== "string" || typeof soz2 !== "string") {
+    return "Faqat string qabul qilinadi";
+  }
+
+  if (soz1.length !== soz2.length) {
     return "False: uzunligi bir-xil emas";
   }
+
+  for (let index = 0; index < soz1.length; index++) {
+    if (!soz2.includes(soz1[index])) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
-console.log(checkContent(1, 1));
+console.log(checkContent("hello", "olleh")); // true
+console.log(checkContent("hello", "world")); // false
+console.log(checkContent(1, 1)); // Faqat string qabul qilinadi
