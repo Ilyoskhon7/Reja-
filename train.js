@@ -107,20 +107,43 @@ const { count } = require("mongodb/lib/operations/cursor_ops");
 
 // @MITASK
 
-console.log(countDigits("Saloe3d0"));
+// console.log(countDigits("Saloe3d0"));
 
-function countDigits(string) {
-  let count = 0;
+// function countDigits(string) {
+//   let count = 0;
 
-  for (let i = 0; i < string.length; i++) {
-    if (string[i] >= "0" && string[i] <= "9") {
-      count++;
+//   for (let i = 0; i < string.length; i++) {
+//     if (string[i] >= "0" && string[i] <= "9") {
+//       count++;
+//     }
+//   }
+
+//   return count;
+// }
+
+// console.log(countDigits("Saloe3d0")); // 2
+// console.log(countDigits("ad2a54y79wet0sfgb9")); // 7
+// console.log(countDigits("hello")); // 0
+
+// C-TASK:
+
+// Shunday function tuzing, u 2ta string parametr ega bolsin, hamda agar har ikkala string bir hil harflardan iborat bolsa true aks holda false qaytarsin
+// MASALAN checkContent("mitgroup", "gmtiprou") return qiladi true;
+
+// @MITASK
+
+function checkContent(soz1, soz2) {
+  if (soz1.length === soz2.length && soz1 === String && soz2 === String) {
+    for (let index = 0; index < soz1.length; index++) {
+      if (!soz2.includes(soz1[index])) {
+        return false;
+      } else {
+        return true;
+      }
     }
+  } else {
+    return "False: uzunligi bir-xil emas";
   }
-
-  return count;
 }
 
-console.log(countDigits("Saloe3d0")); // 2
-console.log(countDigits("ad2a54y79wet0sfgb9")); // 7
-console.log(countDigits("hello")); // 0
+console.log(checkContent(1, 1));

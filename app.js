@@ -6,7 +6,7 @@ const app = express();
 const fs = require("fs");
 
 const db = require("./server").db();
-// require("./server").db(); //MongoDB chaqirish;
+const mongodb = require("mongodb");
 
 let user;
 fs.readFile("database/user.json", "utf-8", (err, data) => {
@@ -56,14 +56,19 @@ app.post("/create-item", (req, res) => {
   const new_reja = req.body.reja;
   console.log(new_reja);
   db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
-    if (err) {
-      console.log("Error");
-      res.end("smth went wrong");
-    } else {
-      console.log("success");
-      res.end("Suceff");
-    }
+    // console.log(data.ops);
+    res.json(data.ops[0]);
   });
+});
+
+app.post("/delete-item", (req, res) => {
+  const id = req.body.id;
+  db.collection("plans").deleteOne(
+    { _id: new mongodb.ObjectId(id) },
+    function (err, data) {
+      res.json({ state: "success" });
+    },
+  );
 });
 
 module.exports = app;
