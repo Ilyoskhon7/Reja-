@@ -8,7 +8,7 @@
 //   "endi dam oling, foydasi yoq endi", // 60
 // ];
 
-const { count } = require("mongodb/lib/operations/cursor_ops");
+// const { count } = require("mongodb/lib/operations/cursor_ops");
 
 // const { count } = require("mongodb/lib/operations/cursor_ops")
 
@@ -132,24 +132,88 @@ const { count } = require("mongodb/lib/operations/cursor_ops");
 
 // @MITASK
 
-function checkContent(soz1, soz2) {
-  if (typeof soz1 !== "string" || typeof soz2 !== "string") {
-    return "Faqat string qabul qilinadi";
+// function checkContent(soz1, soz2) {
+//   if (typeof soz1 !== "string" || typeof soz2 !== "string") {
+//     return "Faqat string qabul qilinadi";
+//   }
+
+//   if (soz1.length !== soz2.length) {
+//     return "False: uzunligi bir-xil emas";
+//   }
+
+//   for (let index = 0; index < soz1.length; index++) {
+//     if (!soz2.includes(soz1[index])) {
+//       return false;
+//     }
+//   }
+
+//   return true;
+// }
+
+// console.log(checkContent("hello", "olleh")); // true
+// console.log(checkContent("hello", "world")); // false
+// console.log(checkContent(1, 1)); // Faqat string qabul qilinadi
+
+// Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin,
+// hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul.
+
+// Har bir method ishga tushgan vaqt ham log qilinsin.
+//  MASALAN: const shop = new Shop(4, 5, 2);
+// shop.qoldiq()
+//  return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud!
+
+// shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq()
+
+// return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
+
+const moment = require("moment");
+
+class Shop {
+  constructor(non, lagmon, cola) {
+    this.non = non;
+    this.lagmon = lagmon;
+    this.cola = cola;
   }
 
-  if (soz1.length !== soz2.length) {
-    return "False: uzunligi bir-xil emas";
+  qoldiq() {
+    console.log(
+      `Hozir ${moment().format(`HH:mm`)} da ${this.non} ta non, ${this.lagmon} ta lagmon va ${this.cola} ta cola qoldi:,`,
+    );
   }
 
-  for (let index = 0; index < soz1.length; index++) {
-    if (!soz2.includes(soz1[index])) {
-      return false;
+  sotish(mahsulot, soni) {
+    if (mahsulot in this) {
+      if (this[mahsulot] >= soni) {
+        this[mahsulot] -= soni;
+
+        console.log(
+          `${moment().format(`HH:mm`)} da ${soni} ta ${mahsulot} sotildi`,
+        );
+      } else {
+        console.log(`${moment().format(`HH:mm`)} da mahsulot yetarli emas`);
+      }
+    } else {
+      console.log(
+        ` ${moment().format(`HH:mm`)} da bunday mahsulot mavjud emas`,
+      );
     }
   }
 
-  return true;
+  qabul(mahsulot, soni) {
+    if (mahsulot in this) {
+      this[mahsulot] += soni;
+      console.log(
+        `${moment().format(`HH:mm`)} da ${soni} ta ${mahsulot} qabul qilindi`,
+      );
+    } else {
+      console.log(`${moment().format(`HH:mm`)} da bunday mahsulot mavjud emas`);
+    }
+  }
 }
 
-console.log(checkContent("hello", "olleh")); // true
-console.log(checkContent("hello", "world")); // false
-console.log(checkContent(1, 1)); // Faqat string qabul qilinadi
+const shop = new Shop(4, 5, 2);
+shop.qoldiq();
+shop.sotish("cola", 3);
+shop.qoldiq();
+shop.qabul("lagmon", 5);
+shop.qoldiq();
