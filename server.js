@@ -22,7 +22,7 @@ mongodb.connect(
       const server = http.createServer(app);
       let port = 3013;
       server.listen(port, function () {
-        console.log("Server 3000 portda ishlayapti");
+        console.log("Server 3013-portda ishlayapti");
       });
     }
   },
