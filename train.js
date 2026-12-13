@@ -166,54 +166,69 @@
 
 // return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
 
-const moment = require("moment");
+// const moment = require("moment");
 
-class Shop {
-  constructor(non, lagmon, cola) {
-    this.non = non;
-    this.lagmon = lagmon;
-    this.cola = cola;
-  }
+// class Shop {
+//   constructor(non, lagmon, cola) {
+//     this.non = non;
+//     this.lagmon = lagmon;
+//     this.cola = cola;
+//   }
 
-  qoldiq() {
-    console.log(
-      `Hozir ${moment().format(`HH:mm`)} da ${this.non} ta non, ${this.lagmon} ta lagmon va ${this.cola} ta cola qoldi:,`,
-    );
-  }
+//   qoldiq() {
+//     console.log(
+//       `Hozir ${moment().format(`HH:mm`)} da ${this.non} ta non, ${this.lagmon} ta lagmon va ${this.cola} ta cola qoldi:,`,
+//     );
+//   }
 
-  sotish(mahsulot, soni) {
-    if (mahsulot in this) {
-      if (this[mahsulot] >= soni) {
-        this[mahsulot] -= soni;
+//   sotish(mahsulot, soni) {
+//     if (mahsulot in this) {
+//       if (this[mahsulot] >= soni) {
+//         this[mahsulot] -= soni;
 
-        console.log(
-          `${moment().format(`HH:mm`)} da ${soni} ta ${mahsulot} sotildi`,
-        );
-      } else {
-        console.log(`${moment().format(`HH:mm`)} da mahsulot yetarli emas`);
-      }
-    } else {
-      console.log(
-        ` ${moment().format(`HH:mm`)} da bunday mahsulot mavjud emas`,
-      );
-    }
-  }
+//         console.log(
+//           `${moment().format(`HH:mm`)} da ${soni} ta ${mahsulot} sotildi`,
+//         );
+//       } else {
+//         console.log(`${moment().format(`HH:mm`)} da mahsulot yetarli emas`);
+//       }
+//     } else {
+//       console.log(
+//         ` ${moment().format(`HH:mm`)} da bunday mahsulot mavjud emas`,
+//       );
+//     }
+//   }
 
-  qabul(mahsulot, soni) {
-    if (mahsulot in this) {
-      this[mahsulot] += soni;
-      console.log(
-        `${moment().format(`HH:mm`)} da ${soni} ta ${mahsulot} qabul qilindi`,
-      );
-    } else {
-      console.log(`${moment().format(`HH:mm`)} da bunday mahsulot mavjud emas`);
-    }
-  }
+//   qabul(mahsulot, soni) {
+//     if (mahsulot in this) {
+//       this[mahsulot] += soni;
+//       console.log(
+//         `${moment().format(`HH:mm`)} da ${soni} ta ${mahsulot} qabul qilindi`,
+//       );
+//     } else {
+//       console.log(`${moment().format(`HH:mm`)} da bunday mahsulot mavjud emas`);
+//     }
+//   }
+// }
+
+// const shop = new Shop(4, 5, 2);
+// shop.qoldiq();
+// shop.sotish("cola", 3);
+// shop.qoldiq();
+// shop.qabul("lagmon", 5);
+// shop.qoldiq();
+
+// Shunday function tuzing,
+//  u bitta string argumentni qabul qilib osha stringni teskari qilib return qilsin.
+// MASALAN: getReverse("hello") return qilsin "olleh".
+
+function getReverse(string) {
+  const array = string.split("");
+  const reverse = array.reverse();
+  const join = reverse.join("");
+  return join;
 }
 
-const shop = new Shop(4, 5, 2);
-shop.qoldiq();
-shop.sotish("cola", 3);
-shop.qoldiq();
-shop.qabul("lagmon", 5);
-shop.qoldiq();
+const result = getReverse("salom");
+
+console.log(result);
