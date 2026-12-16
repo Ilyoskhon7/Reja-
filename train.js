@@ -222,13 +222,25 @@
 //  u bitta string argumentni qabul qilib osha stringni teskari qilib return qilsin.
 // MASALAN: getReverse("hello") return qilsin "olleh".
 
-function getReverse(string) {
-  const array = string.split("");
-  const reverse = array.reverse();
-  const join = reverse.join("");
-  return join;
+// function getReverse(string) {
+//   const array = string.split("");
+//   const reverse = array.reverse();
+//   const join = reverse.join("");
+//   return join;
+// }
+
+// const result = getReverse("salom");
+
+// console.log(result);
+
+function getReverse(word) {
+  for (let i = 0; i < word.length; i++) {
+    if (word.includes(word[i])) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 }
 
-const result = getReverse("salom");
-
-console.log(result);
+console.log(getReverse("salom"));
