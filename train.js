@@ -235,12 +235,14 @@
 
 function getReverse(word) {
   for (let i = 0; i < word.length; i++) {
-    if (word.includes(word[i])) {
-      return true;
-    } else {
-      return false;
+    for (let j = i + 1; j < word.length; j++) {
+      if (word[i] === word[j]) {
+        return true;
+      }
     }
   }
+
+  return false;
 }
 
-console.log(getReverse("salom"));
+console.log(getReverse("hello")); // true
