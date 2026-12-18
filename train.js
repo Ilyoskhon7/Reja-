@@ -233,16 +233,30 @@
 
 // console.log(result);
 
-function getReverse(word) {
-  for (let i = 0; i < word.length; i++) {
-    for (let j = i + 1; j < word.length; j++) {
-      if (word[i] === word[j]) {
-        return true;
-      }
+// function getReverse(word) {
+//   for (let i = 0; i < word.length; i++) {
+//     for (let j = i + 1; j < word.length; j++) {
+//       if (word[i] === word[j]) {
+//         return true;
+//       }
+//     }
+//   }
+
+//   return false;
+// }
+
+// console.log(getReverse("hello")); // true
+
+function countVowels(string) {
+  let count = 0;
+
+  for (let i = 0; i < string.length; i++) {
+    if ("aeiou".includes(string[i])) {
+      count++;
     }
   }
 
-  return false;
+  return count;
 }
 
-console.log(getReverse("hello")); // true
+console.log(countVowels("salom"));
