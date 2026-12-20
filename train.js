@@ -247,16 +247,37 @@
 
 // console.log(getReverse("hello")); // true
 
-function countVowels(string) {
-  let count = 0;
+// function countVowels(string) {
+//   let count = 0;
 
-  for (let i = 0; i < string.length; i++) {
-    if ("aeiou".includes(string[i])) {
-      count++;
-    }
-  }
+//   for (let i = 0; i < string.length; i++) {
+//     if ("aeiou".includes(string[i])) {
+//       count++;
+//     }
+//   }
 
-  return count;
+//   return count;
+// }
+
+// console.log(countVowels("salom"));
+
+// L-TASK
+//  u string qabul qilsin
+
+//  va string ichidagi hamma sozlarni chappasiga yozib
+
+// sozlar ketma-ketligini buzmasdan stringni qaytarsin.
+
+// MASALAN: reverseSentence("we like coding!") return "ew ekil gnidoc".
+
+// @MITASK
+
+function reverseSentence(soz) {
+  const split = soz.split(" "); // gapni sozlarga bo'lib olish
+  const mapping = split.map((harf) => harf.split("").reverse().join("")); // so'zlarni ichiga kirib, split qilib harflarga bolyapmiz va teskari qilib qo'shib qoyyapmiz
+  const result = mapping.join(" "); // tayyor sozlarni gap qilib qoshib qoyyapmiz
+
+  return result;
 }
 
-console.log(countVowels("salom"));
+console.log(reverseSentence("salom qalaysiz"));
