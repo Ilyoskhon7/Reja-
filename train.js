@@ -8,6 +8,8 @@
 //   "endi dam oling, foydasi yoq endi", // 60
 // ];
 
+const { Router } = require("express");
+
 // const { count } = require("mongodb/lib/operations/cursor_ops");
 
 // const { count } = require("mongodb/lib/operations/cursor_ops")
@@ -272,12 +274,24 @@
 
 // @MITASK
 
-function reverseSentence(soz) {
-  const split = soz.split(" "); // gapni sozlarga bo'lib olish
-  const mapping = split.map((harf) => harf.split("").reverse().join("")); // so'zlarni ichiga kirib, split qilib harflarga bolyapmiz va teskari qilib qo'shib qoyyapmiz
-  const result = mapping.join(" "); // tayyor sozlarni gap qilib qoshib qoyyapmiz
+// function reverseSentence(soz) {
+//   const split = soz.split(" "); // gapni sozlarga bo'lib olish
+//   const mapping = split.map((harf) => harf.split("").reverse().join("")); // so'zlarni ichiga kirib, split qilib harflarga bolyapmiz va teskari qilib qo'shib qoyyapmiz
+//   const result = mapping.join(" "); // tayyor sozlarni gap qilib qoshib qoyyapmiz
 
-  return result;
+//   return result;
+// }
+
+// console.log(reverseSentence("salom qalaysiz"));
+
+function getSquaereNumbers(numbers) {
+  const mapping = numbers.map((n) => {
+    return {
+      number: n,
+      square: n * n,
+    };
+  });
+  return mapping;
 }
 
-console.log(reverseSentence("salom qalaysiz"));
+console.log(getSquaereNumbers([1, 2, 3]));
